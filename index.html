@@ -188,19 +188,7 @@ body::after{
 #seat0 .hand-tiles .tile.play{cursor:pointer}
 html:not(.mob) #seat0 .hand-tiles .tile.play:hover{transform:translateY(-13px);box-shadow:0 2px 0 #d5cbaf,0 14px 0 #b7aa8e,0 18px 22px rgba(0,0,0,.5),inset 0 1px 0 #fff}
 #seat0 .hand-tiles .tile.sel{transform:translateY(-13px)}
-/* 手牌托盘：柔和的翡翠聚光 + 金边，衬托玩家牌区为视觉焦点（不参与 flex 布局） */
-#seat0::before{
-  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:calc(100% + 26px);height:calc(100% + 20px);border-radius:20px;z-index:-1;
-  background:radial-gradient(ellipse at 50% 50%,rgba(50,160,120,.16),transparent 72%);
-  border:1px solid rgba(217,185,124,.14);
-  box-shadow:inset 0 1px 0 rgba(255,240,200,.06),0 6px 20px rgba(0,0,0,.2);
-  transition:box-shadow .4s var(--ease-soft),border-color .4s;
-}
-#seat0.myturn::before{
-  border-color:rgba(240,205,130,.4);
-  box-shadow:inset 0 1px 0 rgba(255,240,200,.12),0 0 26px rgba(120,220,170,.22),0 0 40px rgba(240,200,120,.12);
-}
+/* 手牌托盘框已移除：按需求去掉玩家手牌区的金色聚光边框与阴影 */
 /* 摸到的牌不再单独高亮：手牌只由"荐"标突出一张，避免两张牌同时被提示 */
 #seat0 .meld-group{display:flex;gap:13px;align-items:flex-end;margin-right:2px}
 #seat0 .meld-group .set{display:flex;gap:2px}
@@ -260,14 +248,7 @@ html:not(.mob) #seat0 .hand-tiles .tile.play:hover{transform:translateY(-13px);b
   width:214px;z-index:5;
 }
 .river .tile{width:34px;height:44px;border-radius:4px}
-/* 牌区凹槽：仅桌面（移动端牌河自带底板），极淡落影底座增加层次，不占布局 */
-html:not(.mob) .river::before{
-  content:'';position:absolute;inset:-11px -10px;border-radius:18px;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.22),rgba(0,0,0,.08) 62%,transparent 80%);
-  box-shadow:inset 0 1px 0 rgba(255,246,220,.05),inset 0 0 26px rgba(0,0,0,.14);
-  border:1px solid rgba(217,185,124,.055);
-}
-html:not(.mob) .river.empty::before{display:none}
+/* 牌区底板框已移除：按需求去掉桌面牌河的凹槽边框与阴影 */
 .river .tile.newest{animation:pop .3s cubic-bezier(.2,.9,.3,1.4)}
 .river.dense{gap:1px;width:178px}
 .river.dense .tile{width:28px;height:36px;border-radius:3.5px}
@@ -545,6 +526,46 @@ html.preload #actions,html.preload #waits{transition:none!important}
 /* 记录中心正文高度用 class 控制（避免内联 max-height 覆盖横屏适配） */
 .rec-body{max-height:64vh}
 html.land .rec-body{max-height:46vh}
+/* ---- 生涯统计 & 成就墙 ---- */
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 18px}
+html.mob .st-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+.stat-cell{background:linear-gradient(150deg,rgba(217,185,124,.12),rgba(255,255,255,.03));border:1px solid rgba(217,185,124,.2);
+  border-radius:10px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:3px}
+.stat-cell b{font-family:var(--serif);font-size:20px;color:#ffdfa0;line-height:1.1}
+.stat-cell span{font-size:10.5px;color:rgba(232,225,204,.6);letter-spacing:.06em}
+.ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+html.mob .ach-grid{grid-template-columns:1fr;gap:7px}
+.ach-card{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid rgba(217,185,124,.13);
+  border-radius:10px;padding:9px 11px;min-width:0}
+.ach-card.got{border-color:rgba(217,185,124,.4);background:linear-gradient(100deg,rgba(217,185,124,.14),rgba(255,255,255,.03))}
+.ach-ic{width:36px;height:36px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);
+  font-size:18px;color:#241a0c;background:linear-gradient(145deg,#e8d4a4,#bf9a55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.ach-card.lock .ach-ic{color:rgba(232,225,204,.4);background:rgba(255,255,255,.06);box-shadow:none;border:1px dashed rgba(217,185,124,.22)}
+.ach-meta{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ach-meta b{font-size:13px;color:#f2dfa8;letter-spacing:.06em}
+.ach-card.lock .ach-meta b{color:rgba(232,225,204,.5)}
+.ach-meta span{font-size:10.5px;color:rgba(232,225,204,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ach-state{font-size:10px;color:#8fe0c0;white-space:nowrap}
+.ach-card.lock .ach-state{color:rgba(232,225,204,.35)}
+/* ---- 结算卡成就解锁提示 ---- */
+.hot-tag{display:inline-block;font-size:10px;color:#241a0c;background:var(--gold-grad);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.ach-pop{margin:10px 0 2px;border:1px solid rgba(217,185,124,.4);border-radius:10px;padding:9px 12px;
+  background:linear-gradient(100deg,rgba(217,185,124,.16),rgba(255,255,255,.03));animation:achIn .5s ease both}
+@keyframes achIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ach-pop-t{font-family:var(--serif);font-size:12px;color:#ffdfa0;letter-spacing:.16em;margin-bottom:6px}
+.ach-pop-list{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.ach-mini{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#f2dfa8;background:rgba(217,185,124,.14);
+  border:1px solid rgba(217,185,124,.3);border-radius:999px;padding:3px 10px 3px 4px}
+.ach-mini i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:normal;
+  font-size:11px;color:#241a0c;background:linear-gradient(145deg,#e8d4a4,#bf9a55)}
+/* ---- 开场页生涯战绩条 ---- */
+.intro-career{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;cursor:pointer;
+  margin:14px auto 2px;padding:8px 14px;border-radius:999px;width:max-content;max-width:100%;
+  background:rgba(217,185,124,.08);border:1px solid rgba(217,185,124,.24);
+  font-size:11.5px;color:rgba(232,225,204,.72);letter-spacing:.04em;transition:all .18s ease}
+.intro-career:hover{background:rgba(217,185,124,.16);border-color:rgba(217,185,124,.5)}
+.intro-career b{color:#ffdfa0;font-size:13px}
+.intro-career .ic-more{color:rgba(217,185,124,.7);font-size:17px;line-height:1}
 .total{text-align:center;margin:14px 0 2px;font-size:12.5px;color:rgba(232,225,204,.66);letter-spacing:.1em}
 .total b{font-family:var(--serif);font-size:26px;color:#ffd884;margin:0 5px;vertical-align:-3px}
 .total b{font-family:var(--serif);font-size:30px;color:#ffd884;margin:0 6px;vertical-align:-3px}
@@ -833,23 +854,22 @@ html.mob #seat0.acting .tag.self{bottom:calc(100% + 84px)}
 html.mob .tag .tw{width:15px;height:15px;font-size:9px}
 html.mob .tag b{font-size:10px}
 
-/* 左右家：名牌贴牌河外侧、副露在内侧，四家统一 */
+/* 左右家：暗牌墙贴外侧、名牌在牌河上方、副露在牌河下方，四家都亮出暗牌 */
 html.mob .seat-side{top:var(--y-side)}
 html.mob .seat-left{left:4px}
 html.mob .seat-right{right:4px}
-html.mob .seat-side .hand-tiles{display:none}
-html.mob .seat-side .tag{top:-27px;bottom:auto;left:0;transform:none;padding:2px 8px 2px 2px;font-size:9.5px;gap:4px}
-html.mob .seat-right .tag{left:auto;right:0}
-html.mob .seat-side .meld-group{position:absolute;left:0;top:calc(var(--rows) * var(--sh) + 24px);bottom:auto;
+html.mob .seat-side .hand-tiles{display:flex;flex-direction:column;gap:1px}
+html.mob .seat-side .hand-tiles .tile{width:calc(var(--sw) * .9);height:calc(var(--sh) * .5);border-radius:2px}
+html.mob .seat-side .tag{top:-27px;bottom:auto;left:24px;transform:none;padding:2px 8px 2px 2px;font-size:9.5px;gap:4px}
+html.mob .seat-right .tag{left:auto;right:24px}
+html.mob .seat-side .meld-group{position:absolute;left:24px;top:calc(var(--rows) * var(--sh) + 24px);bottom:auto;
   width:calc(var(--sw) * 4.3);gap:3px;justify-content:flex-start;align-content:flex-start}
-html.mob .seat-right .meld-group{left:auto;right:0;justify-content:flex-end}
+html.mob .seat-right .meld-group{left:auto;right:24px;justify-content:flex-end}
 html.mob .seat-side .meld-group .tile{width:calc(var(--sw) * .74);height:calc(var(--sh) * .74);border-radius:2px}
 html.mob .seat-side .meld-group .set{padding:1px;gap:1px}
 
 /* 牌河：独立区域底板，牌整齐落在区内 */
-html.mob .river{width:calc(var(--rw) * 6 + 5px);gap:1px;justify-content:center;align-content:flex-start;
-  border-radius:9px;padding:3px;background:linear-gradient(180deg,rgba(0,0,0,.13),rgba(0,0,0,.05));
-  box-shadow:inset 0 0 0 1px rgba(217,185,124,.1),0 3px 10px rgba(0,0,0,.12)}
+html.mob .river{width:calc(var(--rw) * 6 + 5px);gap:1px;justify-content:center;align-content:flex-start}
 html.mob .river .tile{width:var(--rw);height:var(--rh);border-radius:3px;
   box-shadow:0 1px 0 #d5cbaf,0 2px 0 #bdb094,0 3px 5px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.9)}
 html.mob .river.dense{width:calc(var(--rw) * 6 + 5px)}
@@ -858,8 +878,8 @@ html.mob .river.empty{background:none;box-shadow:none}
 html.mob #river2{left:50%;top:var(--y-r2);transform:translateX(-50%);height:calc(var(--rh) * var(--rows) + (var(--rows) - 1) * 1px + 6px)}
 html.mob #river0{left:50%;top:var(--y-r0);transform:translateX(-50%);height:calc(var(--rh) * var(--rows) + (var(--rows) - 1) * 1px + 6px)}
 html.mob #river3,html.mob #river1{width:calc(var(--sw) * 4 + 12px);height:calc(var(--sh) * var(--rows) + (var(--rows) - 1) * 1px + 6px);align-content:flex-end;justify-content:center;gap:1px;overflow:hidden}
-html.mob #river3{left:5px;top:var(--y-side)}
-html.mob #river1{left:auto;right:5px;top:var(--y-side)}
+html.mob #river3{left:28px;top:var(--y-side)}
+html.mob #river1{left:auto;right:28px;top:var(--y-side)}
 html.mob #river3 .tile,html.mob #river1 .tile{width:var(--sw);height:var(--sh)}
 
 /* 罗盘：精简为中央信息盘 */
@@ -1085,7 +1105,9 @@ html.land .win-seal{width:40px;height:40px;font-size:20px;top:-20px}
   </div>
 </div>
 
-<div id="overlay"></div>
+<!-- 静态首屏兜底：JS 尚未执行时也有可见内容，杜绝微信 WebView 首次加载白板。
+     JS 执行后 showIntro() 会用 innerHTML 覆盖为完整开场，用户无感知。 -->
+<div id="overlay" class="show"><div class="card win intro"><div class="intro-seal"><span>津</span></div><h2 class="intro-title">天津麻将</h2><div class="intro-rule"></div><div class="sub">双 混 儿 · 一 锅 四 圈 · 只 自 摸</div><div class="card-actions"><button class="btn gold">正在进入…</button></div></div></div>
 
 <script>
 /* =========================================================
@@ -1154,6 +1176,75 @@ html.land .win-seal{width:40px;height:40px;font-size:20px;top:-20px}
   }catch(e){}
   // 首帧 2s 高频巡检覆盖系统延迟注入；之后靠事件/观察器驱动，不设常驻定时器
   var t0 = 0, fast = setInterval(function(){ enforce(); if(++t0 >= 40) clearInterval(fast); }, 50);
+})();
+
+/* ---------------- 微信 fontSizeScaleFactor 反向缩放补偿 ----------------
+   微信内置浏览器（安卓 X5 / iOS WKWebView）会按用户字体档位 / 关怀模式放大网页，
+   常见注入 fontSizeScaleFactor 或直接放大 WebView textZoom。本模块读取缩放因子，
+   对根元素施加 zoom=1/f 反向抵消，使 px 固定的界面在字体放大 / 老年大字模式下
+   依然保持字号、尺寸、排版不变。
+   - 多来源读取：全局因子变量 + WeixinJSBridge.getFontSizeSetting 异步补充；
+   - 干净探针测 computed 字号兜底（捕获 textZoom 类放大）；
+   - 幂等、限幅 [0.55,1]、只对"被放大"补偿，正常环境零副作用。 */
+(function wechatFontCompensate(){
+  var de = document.documentElement, BASE = 16, lastZ = null, jsFactor = 0;
+
+  function probeFactor(){
+    try{
+      var p = document.createElement('div');
+      p.style.cssText='position:absolute;left:-99999px;top:0;margin:0;padding:0;border:0;'+
+        'width:auto;height:auto;font-size:16px;line-height:normal;font-family:serif';
+      p.textContent='字体';
+      (document.body||de).appendChild(p);
+      var m=parseFloat(window.getComputedStyle(p).fontSize)||16;
+      if(p.parentNode) p.parentNode.removeChild(p);
+      return m>BASE*1.01 ? m/BASE : 1;
+    }catch(e){ return 1; }
+  }
+  function readFactor(){
+    var f=0;
+    try{
+      var w=window, cand=[w.fontSizeScaleFactor,w.__fontSizeScaleFactor,
+        w.wechatFontSizeScaleFactor,w.__wxFontSizeScaleFactor,jsFactor];
+      for(var i=0;i<cand.length;i++){ var v=parseFloat(cand[i]); if(v>1.01){ f=v; break; } }
+    }catch(e){}
+    if(!f) f=probeFactor();
+    return f>1.01 ? f : 1;
+  }
+  function apply(){
+    var z=1/readFactor();
+    if(z<0.55) z=0.55;
+    if(z>1) z=1;
+    z=Math.round(z*1000)/1000;
+    if(lastZ!==null && Math.abs(z-lastZ)<0.004) return;
+    lastZ=z;
+    try{
+      if(z===1) de.style.removeProperty('zoom');
+      else de.style.setProperty('zoom', String(z), 'important');
+    }catch(e){}
+  }
+  // 微信 JSBridge 读取系统字体档位（异步补充来源）
+  function readWxSetting(){
+    try{
+      if(window.WeixinJSBridge && window.WeixinJSBridge.invoke){
+        window.WeixinJSBridge.invoke('getFontSizeSetting',{},function(res){
+          try{
+            var sz=res&&(res.fontSize||res.fontSizeSetting||res.size);
+            sz=parseFloat((sz&&sz.size)||sz);
+            if(sz>0){ jsFactor=Math.max(1,sz/BASE); apply(); }
+          }catch(e){}
+        });
+      }
+    }catch(e){}
+  }
+  apply();
+  window.addEventListener('load',function(){ apply(); readWxSetting(); setTimeout(apply,150); setTimeout(apply,700); });
+  window.addEventListener('resize',apply);
+  window.addEventListener('orientationchange',function(){ setTimeout(apply,150); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ apply(); setTimeout(apply,150); } });
+  document.addEventListener('WeixinJSBridgeReady',function(){ readWxSetting(); apply(); setTimeout(apply,250); });
+  // 首帧 3s 高频巡检，覆盖微信延迟注入
+  var n=0, timer=setInterval(function(){ apply(); if(++n>=30) clearInterval(timer); },100);
 })();
 
 /*__LOGIC_START__*/
@@ -1958,6 +2049,60 @@ function archiveMatch(completed) {
   G._archived = true;
 }
 loadMatchHistory();
+
+/* ================= 成就系统 & 生涯统计（纯本地，离线可用） =================
+   不触碰规则引擎与 AI。所有数据存 localStorage，失败时静默降级不影响对局。 */
+const ACH_KEY = 'tj_achievements_v1';
+// 成就定义：id / 名称 / 说明 / 图标字。check(ctx) 依据上下文判断是否达成。
+// ctx: { p, selfDraw, fan, name, fanNames, streak, dealerStreak, completed, champion, totalWins, matches }
+const ACHIEVEMENTS = [
+  { id:'first_win',  n:'初尝胜果', d:'第一次自摸胡牌',            ic:'胡', check:c=>c.playerWin },
+  { id:'zhuo',       n:'捉五魁',   d:'胡出「捉五」牌型',          ic:'五', check:c=>c.playerWin && /捉五/.test(c.name) },
+  { id:'dragon',     n:'一条龙',   d:'胡出「一条龙」',            ic:'龙', check:c=>c.playerWin && /龙/.test(c.name) },
+  { id:'plain',      n:'素心',     d:'胡出不带混儿的「素」牌型',  ic:'素', check:c=>c.playerWin && /素/.test(c.name) },
+  { id:'mix',        n:'清一色',   d:'胡出「清一色/混一色」',     ic:'清', check:c=>c.playerWin && /一色/.test(c.name) },
+  { id:'bigfan',     n:'大番家',   d:'单局胡牌达到 8 番及以上',   ic:'番', check:c=>c.playerWin && c.fan>=8 },
+  { id:'superior',   n:'本混龙',   d:'胡出「本混龙」高番牌型',    ic:'混', check:c=>c.playerWin && /本混/.test(c.name) },
+  { id:'streak3',    n:'三连胜',   d:'连续胡牌 3 局',             ic:'连', check:c=>c.playerWin && c.streak>=3 },
+  { id:'dealer3',    n:'连庄三场', d:'同一庄家连庄 3 场',         ic:'庄', check:c=>c.dealerStreak>=3 },
+  { id:'comeback',   n:'逆转乾坤', d:'从落后翻盘拿下整锅第一',    ic:'逆', check:c=>c.completed && c.champion && c.wasBehind },
+  { id:'master',     n:'大师加冕', d:'在大师级难度下胡牌',        ic:'师', check:c=>c.playerWin && c.master },
+  { id:'veteran',    n:'牌桌老手', d:'累计完成 10 锅对局',        ic:'熟', check:c=>c.matches>=10 }
+];
+let ACHIEVED = {};
+function loadAchievements() {
+  try { const s=localStorage.getItem(ACH_KEY); ACHIEVED = s ? (JSON.parse(s)||{}) : {}; }
+  catch(e){ ACHIEVED = {}; }
+}
+function saveAchievements() { try { localStorage.setItem(ACH_KEY, JSON.stringify(ACHIEVED)); } catch(e){} }
+loadAchievements();
+// 返回本次「新」解锁的成就数组（已解锁的不重复弹出）
+function unlockAchievements(ctx) {
+  const fresh = [];
+  ACHIEVEMENTS.forEach(a => {
+    if (!ACHIEVED[a.id] && a.check(ctx)) { ACHIEVED[a.id] = Date.now(); fresh.push(a); }
+  });
+  if (fresh.length) saveAchievements();
+  return fresh;
+}
+// 生涯统计：从已归档的历史锅次实时汇总，绝不另外存重复数据
+function careerStats() {
+  loadMatchHistory();
+  let matches=MATCH_HISTORY.length, completed=0, hands=0, wins=0, champions=0;
+  let maxFan=0, bestName='', curStreak=0, maxStreak=0;
+  MATCH_HISTORY.slice().reverse().forEach(rec => {
+    if (rec.completed) completed++;
+    (rec.hands||[]).forEach(h => {
+      hands++;
+      if (h.winner===0) { wins++; curStreak++; if(curStreak>maxStreak)maxStreak=curStreak; }
+      else curStreak=0;
+      if (h.winner===0 && (h.fan||0)>maxFan) { maxFan=h.fan||0; bestName=h.name||''; }
+    });
+    if (rec.completed && (rec.order||[])[0]===0) champions++;
+  });
+  const achCount = ACHIEVEMENTS.filter(a=>ACHIEVED[a.id]).length;
+  return { matches, completed, hands, wins, champions, maxFan, bestName, maxStreak, achCount, achTotal:ACHIEVEMENTS.length };
+}
 // 难度系数：>0 玩家近期占优→AI 变强；<0 玩家近期吃亏→AI 放水。范围 [-1,1]
 function playerEdge() {
   // 大师级：关闭动态放水，AI 始终全力争胜（edge 恒为 0，只保留极小的胜负波动）
@@ -2747,6 +2892,22 @@ function finishWin(p, fromP, selfDraw) {
   const delta = [0, 0, 0, 0];
   for (let q = 0; q < 4; q++) delta[q] = G.scores[q] - (G._prevScores ? G._prevScores[q] : 0);
   G.history.push({ label: handLabel(), winner: p, fan: fanTotal(res), name: res.fans.map(f => f.n).join('·'), delta, scores: G.scores.slice() });
+  // 成就判定：仅玩家胡牌时联动趣味成就，对手胡牌不解锁
+  let _freshAch = [];
+  try {
+    const cs0 = careerStats();
+    // 当前连胜：历史已归档的连胜 + 本锅内连续胡牌（G.history 从后往前数玩家连续胡）
+    let curStreak = 0;
+    for (let i=G.history.length-1; i>=0 && G.history[i].winner===0; i--) curStreak++;
+    let dealerStreak = 0;
+    for (let i=G.history.length-1; i>=0; i--) { const h=G.history[i]; if (h.winner===0 && h.label && /东|南|西|北/.test(h.label)) { if (h.winner===p) dealerStreak++; } else break; }
+    _freshAch = unlockAchievements({
+      playerWin: p===0, selfDraw, fan: fanTotal(res), name: res.fans.map(f=>f.n).join('·'),
+      streak: curStreak, dealerStreak: (p===G.dealer ? dealerStreak+1 : 0),
+      master: !!G.level, completed:false, champion:false, wasBehind:false,
+      matches: cs0.matches, totalWins: cs0.wins
+    });
+  } catch(e) {}
   render();
   sfx(selfDraw ? 'zimo' : 'win');
   // 真人式整句报牌："捉五魁，自摸！" 一气呵成；杠开另加"杠上开花！"前缀
@@ -2774,8 +2935,9 @@ function finishWin(p, fromP, selfDraw) {
     <div class="sub">${handLabel()} · ${sub} ${G.gangDraw[p] ? '杠开自摸' : '自摸'}</div>
     <div class="hand-show">${meldHTML2}${handHTML}</div>
     <div class="fan-list">${res.fans.map(f => `<div class="fan">${f.n}<b>${f.v}番</b></div>`).join('')}</div>
-    <div class="total">合计 <b>${fanTotal(res)}</b> 番</div>
+    <div class="total">合计 <b>${fanTotal(res)}</b> 番${fanTotal(res)>=8 ? ' <span class="hot-tag">高番</span>' : ''}</div>
     <div class="settle">${rows}</div>
+    ${_freshAch.length ? `<div class="ach-pop"><div class="ach-pop-t">★ 解锁成就</div><div class="ach-pop-list">${_freshAch.map(a=>`<span class="ach-mini"><i>${a.ic}</i>${a.n}</span>`).join('')}</div></div>` : ''}
     <div class="card-actions">
       <button class="btn ghost" data-act="quit">不玩了</button>
       <button class="btn gold" data-act="next">${isLastHand() ? '查看总成绩' : '继续下一局'}</button>
@@ -2822,12 +2984,21 @@ function showFinalResult() {
     return `<div class="srow"><span class="tw">${marks[i]}</span>${q === 0 ? '<b style="color:#ffd072">' + who + '</b>' : who}<b class="${sc >= 0 ? 'plus' : 'minus'}">${sc > 0 ? '+' : ''}${sc}</b></div>`;
   }).join('');
   const champ = order[0] === 0 ? '你' : G.players[order[0]].name;
+  // 整锅成就：逆转乾坤（中途落后过却拿第一）、牌桌老手（累计10锅）
+  let _finalAch = [];
+  try {
+    const csF = careerStats();
+    let wasBehind = false;
+    G.history.forEach(h => { if (h.winner===0 && (h.scores||[]).some(s => s > (h.scores[0]||0))) wasBehind = true; });
+    _finalAch = unlockAchievements({ completed:true, champion:order[0]===0, wasBehind, matches:csF.matches, playerWin:false });
+  } catch(e) {}
   $('#overlay').innerHTML = `<div class="card win result">
     <div class="win-seal">终</div>
     <h2>本锅结束</h2>
     <div class="sub">东南西北四圈打完 · ${champ} 领先</div>
     <div class="hand-show" style="margin:24px 0 10px;color:rgba(232,225,204,.6);font-size:13px;letter-spacing:.18em">最 终 成 绩</div>
     <div class="settle" style="border-top:0;padding-top:0">${rows}</div>
+    ${_finalAch.length ? `<div class="ach-pop"><div class="ach-pop-t">★ 解锁成就</div><div class="ach-pop-list">${_finalAch.map(a=>`<span class="ach-mini"><i>${a.ic}</i>${a.n}</span>`).join('')}</div></div>` : ''}
     <div class="card-actions">
       <button class="btn ghost" data-act="quit">不玩了</button>
       <button class="btn gold" data-act="newgame">再来一锅</button>
@@ -3079,6 +3250,7 @@ $('#overlay').addEventListener('click', e => {
   else if (e.target.closest('[data-act="quit"]')) { sfx('click'); showIntro(); }
   else if (e.target.closest('[data-act="start"]')) { sfx('click'); $('#overlay').classList.remove('show'); startRound(); }
   else if (e.target.closest('[data-act="closeRules"]')) { sfx('click'); $('#overlay').classList.remove('show'); }
+  else if (e.target.closest('[data-act="openAch"]')) { sfx('click'); showScoreSheet('ach'); }
   else if (e.target.closest('[data-act="sheetClose"]')) {
     sfx('click');
     const back = G._sheetBack;
@@ -3088,6 +3260,7 @@ $('#overlay').addEventListener('click', e => {
   }
   else if (e.target.closest('[data-act="tabCur"]')) { sfx('click'); G._histOpen = -1; G._clearArm = false; renderScoreSheet('cur'); }
   else if (e.target.closest('[data-act="tabHist"]')) { sfx('click'); G._histOpen = -1; G._clearArm = false; renderScoreSheet('hist'); }
+  else if (e.target.closest('[data-act="tabAch"]')) { sfx('click'); G._histOpen = -1; G._clearArm = false; renderScoreSheet('ach'); }
   else if (e.target.closest('[data-act="histDetail"]')) {
     sfx('click');
     const i = +e.target.closest('[data-act="histDetail"]').getAttribute('data-i');
@@ -3186,13 +3359,30 @@ function mhListHTML() {
 }
 // 渲染记录中心内容（页签切换复用，不重置返回点）
 function renderScoreSheet(tab) {
-  const cur = tab !== 'hist';
+  const isAch = tab === 'ach';
+  const cur = tab === 'cur';
   const tabsHTML = `<div class="rec-tabs">
     <button class="rec-tab ${cur ? 'on' : ''}" data-act="tabCur">本锅记分</button>
-    <button class="rec-tab ${cur ? '' : 'on'}" data-act="tabHist">历史记录${MATCH_HISTORY.length ? `（${MATCH_HISTORY.length}）` : ''}</button>
+    <button class="rec-tab ${tab==='hist' ? 'on' : ''}" data-act="tabHist">历史记录${MATCH_HISTORY.length ? `（${MATCH_HISTORY.length}）` : ''}</button>
+    <button class="rec-tab ${isAch ? 'on' : ''}" data-act="tabAch">成就战绩</button>
   </div>`;
   let body;
-  if (cur) {
+  if (isAch) {
+    const st = careerStats();
+    const winRate = st.hands ? Math.round(st.wins/st.hands*100) : 0;
+    const statCards = [
+      ['总局数', st.hands], ['胡牌', st.wins], ['胜率', winRate+'%'], ['最高番', st.maxFan],
+      ['最长连胜', st.maxStreak], ['整锅夺冠', st.champions], ['完成锅数', st.completed], ['成就', st.achCount+'/'+st.achTotal]
+    ].map(([k,v])=>`<div class="stat-cell"><b>${v}</b><span>${k}</span></div>`).join('');
+    const achCards = ACHIEVEMENTS.map(a => {
+      const got = !!ACHIEVED[a.id];
+      return `<div class="ach-card ${got?'got':'lock'}"><div class="ach-ic">${got?a.ic:'?'}</div><div class="ach-meta"><b>${a.n}</b><span>${a.d}</span></div><div class="ach-state">${got?'已获得':'未解锁'}</div></div>`;
+    }).join('');
+    body = `<div class="st-grid">${statCards}</div>
+      <h3>成就墙 <span class="mute" style="font-weight:400;font-size:11px">（${st.achCount}/${st.achTotal}）</span></h3>
+      <div class="ach-grid">${achCards}</div>
+      <p class="mute" style="margin-top:14px;font-size:11px;line-height:1.7">所有战绩与成就仅保存在本机，换设备不会同步 · 达成条件自动解锁</p>`;
+  } else if (cur) {
     const rank = rankOfSeats();
     const lead = G.scores[rank[0]];
     const rankRows = rank.map((q, i) => {
@@ -3226,14 +3416,14 @@ function showScoreSheet(tab) {
   }
   G._histOpen = -1; G._clearArm = false;
   loadMatchHistory();
-  renderScoreSheet(tab === 'hist' ? 'hist' : 'cur');
+  renderScoreSheet(tab === 'hist' ? 'hist' : tab === 'ach' ? 'ach' : 'cur');
   $('#overlay').classList.add('show');
 }
 
 /* ---------------- 规则页 ---------------- */
 function showRules() {
   $('#overlay').innerHTML = `<div class="card rules-card">
-    <h2>天津麻将（正统规则）</h2>
+    <h2>天津麻将</h2>
     <div class="sub">双混儿 · 不吃 · 只自摸</div>
     <div class="rules-body">
       <h3>基本</h3>
@@ -3485,6 +3675,12 @@ function showIntro() {
         <button id="introLv1" class="${G.level ? 'sel' : ''}">大师级<span class="lv-sub">全力对抗</span></button>
       </div>
     </div>
+    ${(()=>{ try { const st=careerStats(); if (!st.hands && !st.achCount) return '';
+      return `<div class="intro-career" data-act="openAch" title="点开看成就战绩">
+        <span>生涯 <b>${st.wins}</b> 胡 / ${st.hands} 局</span>
+        <span>最高 <b>${st.maxFan}</b> 番</span>
+        <span>成就 <b>${st.achCount}/${st.achTotal}</b></span>
+        <span class="ic-more">›</span></div>`; } catch(e){ return ''; } })()}
     <div class="card-actions">
       <button class="btn ghost" data-act="closeRules" id="startRules">看看规则</button>
       <button class="btn gold btn-start" data-act="start">开始摸牌</button>
@@ -3560,6 +3756,9 @@ boot();
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) { setTimeout(check, 0); setTimeout(check, 120); } });
   // 兜底：pageshow 覆盖微信 WebView 从缓存/后台恢复的场景（bfcache 首帧也可能空白）
   window.addEventListener('pageshow', function(){ setTimeout(check, 0); setTimeout(check, 200); });
+  // 多重定时兜底：微信 WebView 首次加载可能冻结 rAF、漏掉 load，用一组阶梯定时器强制校验，
+  // 覆盖 0.1s~3s，确保任何时序下首屏都可见（check 本身幂等，重复调用无副作用）。
+  [80, 200, 450, 800, 1400, 2200, 3000].forEach(function(ms){ setTimeout(check, ms); });
   // 开始游戏/关闭弹窗会移除 .show；此时同步撤掉 force-show，保证遮罩能正常淡出。
   try {
     var ov0 = $('#overlay');
